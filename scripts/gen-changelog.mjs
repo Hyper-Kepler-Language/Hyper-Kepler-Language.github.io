@@ -32,8 +32,18 @@ function gh(args) {
 
 // The commits since the release before, without merges. From the checkout of hkl, as
 // GitHub's compare refuses ranges whose diff is large; from GitHub if the checkout
-// lacks a tag.
+// lacks a tag (a shallow clone, as in the workflow); none if GitHub refuses too. They
+// only help to write entries of changelog.json: the page does not show them.
 function commitsBetween(from, to) {
+  try {
+    return commitsFrom(from, to);
+  } catch {
+    console.log(`changelog: no commits for ${from}..${to}: GitHub could not compare them`);
+    return [];
+  }
+}
+
+function commitsFrom(from, to) {
   try {
     const log = execFileSync('git', ['-C', HKL_REPO, 'log', '--no-merges', '--reverse', '--format=%H%x09%s', `${from}..${to}`], {
       encoding: 'utf8',

@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-15T18:25:28.008Z",
+  "fetched": "2026-12-15T19:57:58.306Z",
   "repo": "Hyper-Kepler-Language/hkl",
   "releases": [
     {
@@ -187,7 +187,7 @@
       "name": "hkl 0.4.0",
       "date": "2026-12-15T17:58:54Z",
       "prerelease": false,
-      "latest": true,
+      "latest": false,
       "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.4.0",
       "body": "## What's Changed\n* Build the compiler with v0.3.0 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/2\n* Submodules: bootstrap at v0.3.0, examples with libraries, lsp publish fixes by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/3\n* Borrow-checker holes closed, language fixes, and a compiler 8x faster on large programs by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/4\n\n## New Contributors\n* @leyna64 made their first contribution in https://github.com/Hyper-Kepler-Language/hkl/pull/3\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.3.0...v0.4.0",
       "assets": [
@@ -224,6 +224,47 @@
         {
           "sha": "a6b70936e09c3f574f88c3d11f85b2267b44640d",
           "subject": "hklc lowers only what is reached and remembers what it works out about types; --release builds in parallel with ThinLTO; zig builds are optimised"
+        }
+      ]
+    },
+    {
+      "tag": "v0.4.1",
+      "name": "hkl 0.4.1",
+      "date": "2026-12-15T19:54:31Z",
+      "prerelease": false,
+      "latest": true,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.4.1",
+      "body": "## What's Changed\n* Build the compiler with v0.4.0 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/5\n* 0.4.1: tasks cannot race on module-level variables, and the spec reads as the definition of the language by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/6\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.4.0...v0.4.1",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.4.1.vsix",
+        "hkl-alpine-x64-0.4.1.vsix",
+        "hkl-darwin-arm64-0.4.1.vsix",
+        "hkl-darwin-x64-0.4.1.vsix",
+        "hkl-linux-arm64-0.4.1.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.4.1.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.4.1.vsix",
+        "hkl-win32-x64-0.4.1.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "0b068d40b9c822432f2be460faf50acd49766e8b",
+          "subject": "Build the compiler with v0.4.0"
+        },
+        {
+          "sha": "951e05567426b7b3dedcae3171c091964f477596",
+          "subject": "The specification reads as the definition of the language, and the repository has a README and a CONTRIBUTING"
+        },
+        {
+          "sha": "ea2e0b8209a24fa6d7fb5aae16f4427fd91cc26c",
+          "subject": "A task cannot get to a module-level variable that cannot be shared through function values, interfaces or drop"
         }
       ]
     }
