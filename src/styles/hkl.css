@@ -1,0 +1,97 @@
+/* The look of the site: Starlight's layout, a quiet ink-and-paper palette after the
+   black and white icon, and one accent, a deep blue. */
+
+:root {
+  --sl-color-accent-low: #131a3a;
+  --sl-color-accent: #5b6ef5;
+  --sl-color-accent-high: #c9d0ff;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eceef2;
+  --sl-color-gray-2: #c3c7d1;
+  --sl-color-gray-3: #8b91a0;
+  --sl-color-gray-4: #555b69;
+  --sl-color-gray-5: #363b47;
+  --sl-color-gray-6: #23262e;
+  --sl-color-black: #16181d;
+  --sl-content-width: 48rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dfe3ff;
+  --sl-color-accent: #3443c9;
+  --sl-color-accent-high: #1a2070;
+  --sl-color-white: #14161b;
+  --sl-color-gray-1: #23262e;
+  --sl-color-gray-2: #363b47;
+  --sl-color-gray-3: #555b69;
+  --sl-color-gray-4: #8b91a0;
+  --sl-color-gray-5: #c3c7d1;
+  --sl-color-gray-6: #eceef2;
+  --sl-color-gray-7: #f6f7f9;
+  --sl-color-black: #ffffff;
+}
+
+/* The icon in the header, a little larger than the text. */
+.site-title img {
+  height: 1.9rem;
+  width: auto;
+}
+
+/* Home: the hero. */
+.hero {
+  padding-block: 3.5rem 2rem;
+}
+.hero img {
+  max-width: 11rem;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 4.75rem);
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.hero .tagline {
+  max-width: 36rem;
+}
+
+/* Home: the code sample beside what it shows. */
+.home-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  margin-block: 1rem 3rem;
+}
+@media (min-width: 64rem) {
+  .home-sample {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+.home-sample-text h2 {
+  font-size: var(--sl-text-2xl);
+  margin-top: 0;
+}
+.home-sample-code > :first-child {
+  margin-top: 0;
+}
+
+/* The output of a program, under the program. */
+.sl-markdown-content .expressive-code + .expressive-code {
+  margin-top: 0.5rem;
+}
+
+/* A generated page starts with a line that says where it comes from. */
+.sl-markdown-content > blockquote:first-child {
+  border-inline-start-color: var(--sl-color-gray-5);
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+/* Headings that are code, as on the pages of the standard library. */
+.sl-markdown-content h2 code {
+  font-size: 0.85em;
+}
+.sl-markdown-content h3 code,
+.sl-markdown-content h4 code {
+  font-size: var(--sl-text-lg);
+  font-weight: 600;
+}

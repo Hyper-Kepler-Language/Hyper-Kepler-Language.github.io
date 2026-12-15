@@ -1,0 +1,206 @@
+{
+  "about": "What each release of hkl brought, for the changelog of the site. scripts/gen-changelog.mjs uses an entry here for the release whose tag it names, and the release notes on GitHub for a release that has none. Each section is a title and its points, in Markdown; `summary` comes first.",
+  "releases": {
+    "v0.4.1": {
+      "summary": "A soundness fix for tasks, and a specification that reads as the definition of the language.",
+      "sections": [
+        {
+          "title": "Fixes",
+          "items": [
+            "A routine or the body of an `invoke for` can no longer reach a module-level variable that cannot be shared between tasks, such as a `Cell<int>`, through what it runs without naming it: a call of a function value or closure, a method of an interface (through a value or a generic bound), the methods that operators, `deep`, `for`, indexing, `?` and texts with values call, or a `drop`. 0.4.0 accepted such programs, and two tasks could change one value at once.",
+            "What a module-level variable starts with is checked as its own place, not as part of the function declared before it."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "The language server shows the same task errors as `hklc check`."
+          ]
+        },
+        {
+          "title": "Documentation",
+          "items": [
+            "The specification states every rule in the section it belongs to; building the compiler and making releases are described in CONTRIBUTING.md, and the repository has a README."
+          ]
+        }
+      ]
+    },
+    "v0.4.0": {
+      "summary": "A safer borrow checker, conversions that follow the expected type, and a compiler that is many times faster on large programs.",
+      "sections": [
+        {
+          "title": "Language",
+          "items": [
+            "Methods take explicit generic arguments, as functions do: `(ref room).bytes::<int>()`. The number of generic arguments is checked.",
+            "The branches of `if`, `switch by` and blocks are converted to the type the value is wanted as, as a `return` would be: `return switch by code { 0 => 7, default => Problem::Empty, };` in a function that returns `int!Problem`. A branch that does not fit is shown where it is.",
+            "A function may end with `while true` or a call of `panic` instead of `return`.",
+            "`extern function<F>` takes a generic `F`.",
+            "A source file may start with a byte order mark.",
+            "`std::sync::Unshared` is a field that makes a type `Send` but not `Share`."
+          ]
+        },
+        {
+          "title": "Breaking changes",
+          "items": [
+            "A value given by `copy`, `move` or `deep` to a `ref` or `borrow` field is refused: the field would point at a copy that is gone.",
+            "A `Cell<T>` holds only what refers to nothing, so `Shared<Cell<str>>` and a `Channel` of `List<str>` are refused."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "`ref` of a `ref` field refers to what the field points at; `ref` of an array whose elements own something is a slice; borrowing through a `ptr` needs no `mut`.",
+            "`Show` with `auto` writes a variant that carries nothing as its name.",
+            "Calling a null `extern function<...>` says what was called."
+          ]
+        },
+        {
+          "title": "Compiler",
+          "items": [
+            "A unit holds only the functions that `main`, the exports of a library or the tests reach, and what the compiler works out about types is kept and reused. A build of a large program takes an eighth of the time it did, `check` a quarter.",
+            "`--release` compiles the units at the same time and links them with ThinLTO, so calls between units are put in line too.",
+            "`hklc check` reports what the code generator cannot compile in every function of the package; a build reports it in what it uses.",
+            "Programs built with `zig cc` are optimised, and so is the released `hklc` itself.",
+            "`reserve` at least doubles the room of a list or a text, and `String.push_str` copies in one step."
+          ]
+        }
+      ]
+    },
+    "v0.3.0": {
+      "summary": "Libraries for C and from C, and assignments that work out their value first.",
+      "sections": [
+        {
+          "title": "Libraries",
+          "items": [
+            "`library = \"static\"` or `\"dynamic\"` in `hkl.toml` makes `hklc build` build a library (`name.dll`, `libname.so`, `libname.dylib`, `libname.a`, ...). Its public `extern \"C\"` functions with a body are its interface; everything else, the runtime and the standard library included, stays inside, so two libraries never clash.",
+            "`--header` writes the C declarations of a library beside it.",
+            "`std::library` opens a dynamic library while the program runs and finds its functions and data, in `unsafe`.",
+            "A generic call that is the value of an `unsafe` block takes its generic arguments from the variable it gives a value to."
+          ]
+        },
+        {
+          "title": "Language",
+          "items": [
+            "An assignment works out its value, then its place, then releases the old value and stores the new one; `op=` does the same. Operands are worked out from left to right, and nothing worked out later changes what an earlier operand points into.",
+            "Places reached through `*` of a `heap` value are followed like fields: by the borrow checker, by moves, by `mut`, and in `invoke for`. `*boxed = value` releases the old value."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "Assigning through what a call gives by `borrow`, as in `get_or_insert(...) += 1`.",
+            "`wait` on a handle used in place.",
+            "Reading a live value in `format`, in comparisons and in calls."
+          ]
+        }
+      ]
+    },
+    "v0.2.1": {
+      "summary": "Checked lifetimes, `unsafe` functions, and the standard library, the language server and the examples as repositories of their own.",
+      "sections": [
+        {
+          "title": "Memory safety",
+          "items": [
+            "Lifetimes are checked: a function keeps nothing it is given unless its declaration says so, and a call trusts the declaration. A value of an interface cannot hide what it refers to, a value cannot refer to itself, and references into `mut` module-level variables are followed across calls.",
+            "Nothing owned is taken out of a reference, nothing is written through a `ref`, and a method that takes `self` by `move`, `copy` or `deep` is not called on a value of an interface.",
+            "Functions and methods can be declared `unsafe`; `unsafe extend ... with Send` and `with Share` are the promises for types built on `ptr`.",
+            "Division and shifts are checked in every build, a float too large for a whole number becomes the largest or the smallest one, and a whole number widens on its own, but never inside another value or behind a reference."
+          ]
+        },
+        {
+          "title": "Breaking changes",
+          "items": [
+            "`as char` of a number that is only known while the program runs is `as char?`.",
+            "`as` on a generic parameter is refused.",
+            "`Send`, `Share` and `Zero` are declared only in the package of the type.",
+            "A `group` is a variable of its own, never a part of another value."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "`for` loops with `ref`, `borrow` and `mut` variables, and over collections that are moved in.",
+            "Arrays made for one call and passed by `ref`, and elements taken out of such arrays.",
+            "`deep` of `T?`, `T!E`, tuples, arrays and `heap<T>`.",
+            "`hklc run` says when the program crashed, and passes its exit code on."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "`hkl.toml` can give a program for Windows an icon; `hklc` and `hkl-lsp` carry the icon of hkl.",
+            "The standard library (hkl-stdlib), the language server (hkl-lsp) and the examples are repositories of their own.",
+            "Each release carries the VS Code extension for every system, and the archives hold `hklc` and `hkl-lsp`."
+          ]
+        }
+      ]
+    },
+    "v0.2.0": {
+      "summary": "The standard library for version 1, enums with numbers, C functions as values, the zero rule, and a web server as an example.",
+      "sections": [
+        {
+          "title": "Language",
+          "items": [
+            "Enums with numbers: `enum Usage: uint8 { Plain = 1, Cube = 200 }`, `variant as int32`, `number as Usage?`. Constants of an alias type, and `null<T>`.",
+            "`extern \"C\"` functions with a body, `extern function<...>` values, and `as \"name\"` for the name a function has in C.",
+            "A value that is not given is zero, with an info that says so; `extend T with Zero { }` says that the zero is meant.",
+            "`format` takes a form after a colon: `{value:08.3}`, `{n:x}`, `{name:<12}`, for every type with `Show`.",
+            "Numbers as generic arguments (`const int lanes`), also usable as values in the code they belong to.",
+            "Methods with a body in a generic interface, generic arguments that follow from a bound, and a generic parameter that fits where its interface is wanted.",
+            "A function of an interface without `self` is called on the type: `int8::largest()`, `T::zero()`.",
+            "A parameter that the function owns can be `mut`: `move mut`, `copy mut`, `deep mut`.",
+            "`extend` can name `T?`, `T!E`, `T[]` and tuples; `T?` and `T!E` have `or`, `is_some`, `is_none`, `is_ok`, `is_error`, `ok` and `error`.",
+            "A value of an interface has the methods of the interfaces its interface requires, and a `switch by` over it asks which type is behind it.",
+            "`auto` for a type made of parts (`examples/components.hkl`).",
+            "`panic` and `assert` say where they were called."
+          ]
+        },
+        {
+          "title": "Standard library",
+          "items": [
+            "New modules: `std::container`, `std::sort`, `std::set`, `std::deque`, `std::queue`, `std::simd`, `std::linear`, `std::random`, `std::json`, `std::bytes`, `std::bits`, `std::test`.",
+            "`std::math` with the interfaces `Number`, `Signed`, `Whole` and `Real`; `std::time` with `Duration`, `Instant`, `Stopwatch` and `DateTime`.",
+            "`std::fs` with bytes, an open `File`, directories and paths; `std::net` with addresses, `Listener`, `Connection`, `Datagram` and `Waiter`; `std::process` with `Command` and `Process`.",
+            "`std::io` with `Reader` and `Writer`, `BufferedReader` and `BufferedWriter`; `std::sync` with `Weak`, `ReadWriteLock`, `Once`, `AtomicBool` and channels with time limits; `std::memory` with `Checked`, `Arena` and `Pool`.",
+            "`Error` has `AlreadyExists`, `TimedOut`, `ConnectionRefused`, `ConnectionLost`, `AddressInUse`, `InvalidData` and `Unsupported`."
+          ]
+        },
+        {
+          "title": "Breaking changes",
+          "items": [
+            "`abs_float` is `abs`; `FileReader` and `FileWriter` are `file_reader` and `file_writer`.",
+            "`chars` is an iterator, and `collect` and `count` are methods."
+          ]
+        },
+        {
+          "title": "Tasks",
+          "items": [
+            "A thread whose task is done runs the next task, so starting a task costs about a hundredth of what it did. A group lets go of the tasks that are done, so a server with a task for every connection does not grow.",
+            "The parts of an `invoke for` run on threads that are started once.",
+            "`examples/http_server.hkl` is a web server with a task for every connection."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "`hklc test` runs the tests of a file or a directory, and `hklc doc` writes the reference of a package from its comments."
+          ]
+        }
+      ]
+    },
+    "v0.1.0": {
+      "summary": "The first release of hkl: the compiler `hklc` and the language server `hkl-lsp`, for Windows, Linux and macOS, each for x64 and arm64.",
+      "sections": [
+        {
+          "title": "Using it",
+          "items": [
+            "Unpack the archive and put its directory on your `PATH`. The programs need nothing installed to run; the Linux ones carry their C library and run on every distribution.",
+            "To build programs, the machine needs clang: `hklc run hello.hkl`, `hklc build hello.hkl -o hello`.",
+            "`hklc build --target <system>` builds a program for another system, with `HKL_CC=\"zig cc\"`.",
+            "On macOS, a downloaded program may have to be allowed first: `xattr -d com.apple.quarantine hklc hkl-lsp`."
+          ]
+        }
+      ]
+    }
+  }
+}

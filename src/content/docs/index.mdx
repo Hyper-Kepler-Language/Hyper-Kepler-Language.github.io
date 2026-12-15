@@ -1,0 +1,120 @@
+---
+title: hkl
+description: hkl is a compiled, statically typed systems programming language. It feels like C, with the memory model and ideas that made Rust successful.
+template: splash
+editUrl: false
+hero:
+  title: hkl
+  tagline: A systems language that feels like C, with the memory model that made Rust successful. Memory safe without a garbage collector, and compiled by itself through LLVM.
+  image:
+    light: ../../assets/hkl.svg
+    dark: ../../assets/hkl-dark.svg
+    alt: The hkl logo
+  actions:
+    - text: Learn hkl
+      link: /learn/install/
+      icon: right-arrow
+    - text: Download 0.4.0
+      link: https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.4.0
+      icon: external
+      variant: secondary
+    - text: VS Code extension
+      link: https://marketplace.visualstudio.com/items?itemName=HyperKeplerLanguage.hkl
+      icon: external
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="home-sample">
+<div class="home-sample-text">
+
+## Every call says what happens to a variable
+
+A parameter is taken by `copy`, `deep`, `ref`, `borrow` or `move`, and the call says it
+too. A value that may be missing is a `T?`, one that may fail a `T!E`: there is no null
+and there are no exceptions. Nothing is allocated unless the code says so, here with
+`new String` and `format`.
+
+The borrow checker follows every reference. Outside `unsafe`, there is no
+use-after-free, no double free and no aliased mutation.
+
+</div>
+<div class="home-sample-code">
+
+```hkl title="scores.hkl" run
+import std::io;
+import std::list;
+import std::string;
+import std::text;
+
+int best(ref List<int> scores) {
+    mut int top = 0;
+    for (int s in ref scores) {
+        if s > top { top = copy s; }
+    }
+    return top;
+}
+
+int main() {
+    mut List<int> scores = new List<int>();
+    str[3] inputs = ["12", " 40", "lots"];
+    for (str input in ref inputs) {
+        switch by parse_int(trim(ref input)) {
+            some n => { (borrow scores).push(copy n); }
+            none   => { println(ref format "not a score: {input}"); }
+        }
+    }
+    println(ref format "best of {(ref scores).len()}: {best(ref scores)}");
+    return 0;
+}
+```
+
+```text output title="output"
+not a score: lots
+best of 2: 40
+```
+
+</div>
+</div>
+
+## What you get
+
+<CardGrid>
+  <Card title="Memory safety without a garbage collector" icon="approve-check">
+    A value has one owner and is released when the owner is done with it. Five passing
+    modes and lifetimes checked where a function is declared keep every reference
+    valid. [Passing modes](/learn/modes/)
+  </Card>
+  <Card title="Self-hosted" icon="seti:pipeline">
+    The compiler is written in hkl and compiles itself. Each release also carries it as
+    LLVM IR, so it can be built with nothing but clang. [Contributing](/community/contributing/)
+  </Card>
+  <Card title="C in both directions" icon="puzzle">
+    Call C through `extern "C"`, compile C files with a package, build a package into a
+    static or dynamic library with a C header, and load libraries with `std::library`.
+    [Libraries](/learn/libraries/)
+  </Card>
+  <Card title="Incremental builds" icon="rocket">
+    Every file is a unit, compiled in parallel and kept in a cache keyed by its LLVM IR.
+    A change compiles only the units it changes; release builds link with ThinLTO.
+    [hklc](/tooling/hklc/#the-cache)
+  </Card>
+  <Card title="Six targets" icon="laptop">
+    Windows, Linux and macOS, each on x64 and arm64. With `zig cc`, `--target` builds
+    for any of them from any other. [Install](/learn/install/)
+  </Card>
+  <Card title="Editor support" icon="pencil">
+    The VS Code extension runs the compiler's own checks as you type, and builds, runs
+    and debugs with a key. [Editor](/tooling/editor/)
+  </Card>
+</CardGrid>
+
+## Where to go
+
+<CardGrid>
+  <LinkCard title="Learn" description="From a first program to tasks, C and libraries, in nine short pages." href="/learn/install/" />
+  <LinkCard title="Reference" description="The specification, one page per section." href="/reference/" />
+  <LinkCard title="Standard library" description="Every module, from the comments in its source." href="/std/" />
+  <LinkCard title="GitHub" description="The compiler, the standard library, the language server and the examples." href="https://github.com/Hyper-Kepler-Language" />
+</CardGrid>

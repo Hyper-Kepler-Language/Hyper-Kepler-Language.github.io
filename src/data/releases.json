@@ -1,0 +1,231 @@
+{
+  "fetched": "2026-12-15T18:25:28.008Z",
+  "repo": "Hyper-Kepler-Language/hkl",
+  "releases": [
+    {
+      "tag": "v0.1.0",
+      "name": "hkl 0.1.0",
+      "date": "2026-12-10T13:55:57Z",
+      "prerelease": true,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.1.0",
+      "body": "The first packaged build of hkl (Hyper Kepler Language): the compiler `hklc` and the language server `hkl-lsp`, for six systems.\n\n| System | Archive | Tested |\n|---|---|---|\n| Windows x64 | `hkl-windows-x64.zip` | all 678 test cases |\n| Windows arm64 | `hkl-windows-arm64.zip` | built, not run |\n| Linux x64 | `hkl-linux-x64.tar.gz` | all 678 test cases |\n| Linux arm64 | `hkl-linux-arm64.tar.gz` | all 678 test cases, under emulation |\n| macOS x64 | `hkl-macos-x64.tar.gz` | built, not run |\n| macOS arm64 | `hkl-macos-arm64.tar.gz` | built, not run |\n\n## Using it\n\nUnpack the archive and put the directory on your `PATH`. The programs need nothing installed to run; the Linux ones carry their C library and run on every distribution.\n\nTo build programs, the machine needs `clang`:\n\n```\nhklc run hello.hkl\nhklc build hello.hkl -o hello\n```\n\n`SPEC.md` in the archive describes the language and the compiler.\n\n## Notes\n\n- This is a pre-release. The language is at draft 0 and will change.\n- The macOS and Windows arm64 programs have never been started on such a machine. Reports are welcome.\n- On macOS, a downloaded program may have to be allowed first: `xattr -d com.apple.quarantine hklc hkl-lsp`.\n- `hklc build --target <triple>` builds a program for another system, with `HKL_CC=\"zig cc\"`.\n",
+      "assets": [
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": []
+    },
+    {
+      "tag": "v0.2.0",
+      "name": "hkl 0.2.0",
+      "date": "2026-12-14T21:12:54Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.2.0",
+      "body": "**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.1.0...v0.2.0",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "259ada2e6422dff4282f495a2d48e666a26fcc8b",
+          "subject": "MIT licence, and the Rust compiler and server leave the repository"
+        },
+        {
+          "sha": "962081fb432a9ffc9f5379f44c73b4f3585409ea",
+          "subject": "The licence names leyna64"
+        },
+        {
+          "sha": "7da0c5fb5f3821356eb963eaab561dd6653581c9",
+          "subject": "Values with several owners: Weak, Checked, and arms that name a type"
+        },
+        {
+          "sha": "563bfc71d14e2a6b9b61235833abf77230b237ed",
+          "subject": "std::json, and directories in std::fs"
+        },
+        {
+          "sha": "8a1d91c0a8b48e032e0da10c4753ad9feb22495d",
+          "subject": "Counting owners is plain until there is a second task"
+        },
+        {
+          "sha": "d441c7aa7472fe75e31e20ac600fc7a8c2b9fe67",
+          "subject": "Containers, sorting, vectors, and loops that reuse their threads"
+        },
+        {
+          "sha": "ced5cc82e8872215a7a835ffd8389752bb6cca0e",
+          "subject": "A library for games: numbers, space, chance, time, files, the network, memory"
+        },
+        {
+          "sha": "cb1ff8177015c9ceb4b88dffe196c6570e08beed",
+          "subject": "A web server as an example, and groups that let go of tasks that are done"
+        },
+        {
+          "sha": "11145b9783aeeddc73f54d18c611364822a851ea",
+          "subject": "The library for version 1: text, showing, containers, readers, programs, tests"
+        },
+        {
+          "sha": "14f12977c11971d6375b188084db97f2f9bc2074",
+          "subject": "Enums with numbers, C functions as values, the zero rule, bits, safer borrows, and a release workflow"
+        },
+        {
+          "sha": "1a7622c52e6df86b2ddb673d20362b4e2d1c2048",
+          "subject": "The release workflow takes stage 0 from a pinned release, with checksums, and keeps line endings on Windows"
+        }
+      ]
+    },
+    {
+      "tag": "v0.2.1",
+      "name": "hkl 0.2.1",
+      "date": "2026-12-14T22:58:09Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.2.1",
+      "body": "**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.2.0...v0.2.1",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.2.1.vsix",
+        "hkl-alpine-x64-0.2.1.vsix",
+        "hkl-darwin-arm64-0.2.1.vsix",
+        "hkl-darwin-x64-0.2.1.vsix",
+        "hkl-linux-arm64-0.2.1.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.2.1.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.2.1.vsix",
+        "hkl-win32-x64-0.2.1.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "f04a67c13029ec93c5427db5fce5c71e8cb42bf6",
+          "subject": "std, lsp, examples and bootstrap become repositories of their own; the compiler is built with the release in stage0"
+        },
+        {
+          "sha": "e29a98cf75f9b850e9b0c6d5b4978cbce581af00",
+          "subject": "The release workflow keeps the downloaded stage 0 in build/, apart from the file stage0"
+        },
+        {
+          "sha": "8412368deea5b28a4f8895474635e7ab79d0746b",
+          "subject": "The release job can run again: it leaves a release and a stage0 that are there already"
+        },
+        {
+          "sha": "f75e5aea585153226387667153db4b4c2ef7f89f",
+          "subject": "The archives hold the compiler and the language server, nothing else"
+        },
+        {
+          "sha": "22e811e4954acbe277f881200218e0891cf89e96",
+          "subject": "Memory safety, checked lifetimes, unsafe functions, and the icon of the language"
+        },
+        {
+          "sha": "630eb90b3806ad5d1d24545ef28cc2e3a2e1da13",
+          "subject": "The release waits only for systems whose runners are always there; the others report in a job of their own"
+        }
+      ]
+    },
+    {
+      "tag": "v0.3.0",
+      "name": "hkl 0.3.0",
+      "date": "2026-12-15T04:15:30Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.3.0",
+      "body": "## What's Changed\n* Build the compiler with v0.2.1 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/1\n\n## New Contributors\n* @github-actions[bot] made their first contribution in https://github.com/Hyper-Kepler-Language/hkl/pull/1\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.2.1...v0.3.0",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.3.0.vsix",
+        "hkl-alpine-x64-0.3.0.vsix",
+        "hkl-darwin-arm64-0.3.0.vsix",
+        "hkl-darwin-x64-0.3.0.vsix",
+        "hkl-linux-arm64-0.3.0.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.3.0.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.3.0.vsix",
+        "hkl-win32-x64-0.3.0.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "032e290b7b350ed80f8952bd821b123683b8bac9",
+          "subject": "Build the compiler with v0.2.1"
+        },
+        {
+          "sha": "6b5433a61d4f15f6c712b154dd7527fae8765002",
+          "subject": "Libraries: hklc builds static and dynamic C libraries with a header, and std::library loads them"
+        },
+        {
+          "sha": "ee5a3a68e87813a5febe7310303141472bb4bce7",
+          "subject": "bootstrap.ps1 downloads the release when bootstrap/ has no tag for it yet, instead of stopping at git's message"
+        },
+        {
+          "sha": "1134041a5376577b6a64a6d726f2213552466f36",
+          "subject": "Assignments work out the value first, places through *heap are tracked, and three compiler bugs are fixed"
+        }
+      ]
+    },
+    {
+      "tag": "v0.4.0",
+      "name": "hkl 0.4.0",
+      "date": "2026-12-15T17:58:54Z",
+      "prerelease": false,
+      "latest": true,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.4.0",
+      "body": "## What's Changed\n* Build the compiler with v0.3.0 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/2\n* Submodules: bootstrap at v0.3.0, examples with libraries, lsp publish fixes by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/3\n* Borrow-checker holes closed, language fixes, and a compiler 8x faster on large programs by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/4\n\n## New Contributors\n* @leyna64 made their first contribution in https://github.com/Hyper-Kepler-Language/hkl/pull/3\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.3.0...v0.4.0",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.4.0.vsix",
+        "hkl-alpine-x64-0.4.0.vsix",
+        "hkl-darwin-arm64-0.4.0.vsix",
+        "hkl-darwin-x64-0.4.0.vsix",
+        "hkl-linux-arm64-0.4.0.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.4.0.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.4.0.vsix",
+        "hkl-win32-x64-0.4.0.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "4980fe20eafa0edee4afa473ee735affbef4bf51",
+          "subject": "Build the compiler with v0.3.0"
+        },
+        {
+          "sha": "f1f171c37bd2c5940d404ce1a1dfceaf6752c16a",
+          "subject": "Submodules: bootstrap at v0.3.0 like stage0, examples with libraries, lsp with the fixed publish workflow"
+        },
+        {
+          "sha": "3f38843faa590567f64ee350e5fedac1a21c4b43",
+          "subject": "The borrow checker closes four holes, and ref fields, Cells, slices and methods do what the spec says"
+        },
+        {
+          "sha": "a6b70936e09c3f574f88c3d11f85b2267b44640d",
+          "subject": "hklc lowers only what is reached and remembers what it works out about types; --release builds in parallel with ThinLTO; zig builds are optimised"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+# Builds the site from the newest release of hkl and publishes it on GitHub Pages.
+#
+# The reference, the standard library, the examples and the changelog are made from
+# that release (see scripts/config.mjs), and every hkl block written by hand is
+# checked with its compiler, so the site always describes what was released. It runs
+# on a push, by hand (optionally for another tag), when hkl sends `release`, and once
+# a day, which also picks up a new release.
+
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of hkl to build from (empty: the newest release)'
+        required: false
+        default: ''
+  repository_dispatch:
+    types: [release]
+  schedule:
+    - cron: '41 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The release of hkl
+        id: release
+        env:
+          WANTED: ${{ inputs.tag }}
+        run: |
+          set -eu
+          tag="${WANTED:-$(gh release view -R Hyper-Kepler-Language/hkl --json tagName -q .tagName)}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "building from hkl $tag"
+          git clone -q --branch "$tag" --depth 1 https://github.com/Hyper-Kepler-Language/hkl.git "$RUNNER_TEMP/hkl"
+          git -C "$RUNNER_TEMP/hkl" submodule update -q --init --depth 1 std lsp examples
+          mkdir -p "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          gh release download "$tag" -R Hyper-Kepler-Language/hkl -p hkl-linux-x64.tar.gz -p SHA256SUMS
+          grep ' hkl-linux-x64.tar.gz$' SHA256SUMS | sha256sum -c -
+          tar -xzf hkl-linux-x64.tar.gz
+
+      - name: clang
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          HKL_REPO: ${{ runner.temp }}/hkl
+          HKL_REF: ${{ steps.release.outputs.tag }}
+          HKLC: ${{ runner.temp }}/release/hkl-linux-x64/hklc
+          HKL_STD: ${{ runner.temp }}/hkl/std
+        run: |
+          set -eu
+          node scripts/gen-changelog.mjs --refresh
+          npm run build
+          npm run check:code
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

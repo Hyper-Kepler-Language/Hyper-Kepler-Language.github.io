@@ -1,0 +1,31 @@
+{
+  "name": "hkl-website",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:grammar": "node scripts/sync-grammar.mjs",
+    "sync:spec": "node scripts/gen-reference.mjs",
+    "sync:std": "node scripts/gen-std.mjs",
+    "sync:examples": "node scripts/gen-examples.mjs",
+    "sync:changelog": "node scripts/gen-changelog.mjs",
+    "check:code": "node scripts/check-code.mjs",
+    "predev": "node scripts/sync.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "screenshots": "node scripts/screenshots.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "7.4.1",
+    "sharp": "^0.35.6",
+    "starlight-links-validator": "^0.27.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
