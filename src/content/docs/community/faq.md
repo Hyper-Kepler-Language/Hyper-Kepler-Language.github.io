@@ -20,9 +20,9 @@ safe outside `unsafe`.
 
 Programs of every size. The compiler of hkl is written in hkl and compiles itself, and
 its standard library, its language server and its examples, up to a web server, are
-hkl too. The current release is 0.4.0. Every release is built for Windows, Linux and
-macOS, and passes its tests on Windows and Linux before it is published. The
-[Reference](/reference/) describes the language of that release.
+hkl too. Every release is built for Windows, Linux and macOS, and passes its tests on
+Windows and Linux before it is published; the [Changelog](/community/changelog/)
+lists them. The [Reference](/reference/) describes the language of the newest one.
 
 A dependency is a directory of source, given in `hkl.toml`: packages have no versions
 and nothing is downloaded. A task runs on a thread of the operating system and keeps
