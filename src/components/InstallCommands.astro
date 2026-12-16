@@ -6,6 +6,7 @@ import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 const site = Astro.site ?? new URL('https://hyper-kepler-language.github.io/');
 const unix = `curl -fsSL ${new URL('install.sh', site).href} | sh`;
 const windows = `powershell -c "irm ${new URL('install.ps1', site).href} | iex"`;
+const nix = 'nix profile install github:Hyper-Kepler-Language/hkl';
 ---
 
 <div class="install-commands">
@@ -25,6 +26,9 @@ const windows = `powershell -c "irm ${new URL('install.ps1', site).href} | iex"`
     </TabItem>
     <TabItem label="Windows">
       <Code code={windows} lang="powershell" frame="none" wrap />
+    </TabItem>
+    <TabItem label="Nix">
+      <Code code={nix} lang="sh" frame="none" wrap />
     </TabItem>
   </Tabs>
 </div>

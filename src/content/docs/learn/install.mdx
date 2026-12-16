@@ -99,6 +99,25 @@ winget install Microsoft.VisualStudio.BuildTools --override "--quiet --wait --ad
 
 A full Visual Studio with "Desktop development with C++" does as well.
 
+### With Nix
+
+On Linux (x64 and arm64), the [flake](https://github.com/Hyper-Kepler-Language/hkl/blob/main/flake.nix)
+of the hkl repository builds `hklc` and `hkl-lsp` from source and installs them, with
+the clang, `llvm-ar` and `ld.lld` they need, so nothing else has to be installed:
+
+```sh
+nix profile install github:Hyper-Kepler-Language/hkl
+```
+
+To try hkl without installing it:
+
+```sh
+nix run github:Hyper-Kepler-Language/hkl -- run hello.hkl
+```
+
+It builds the newest commit of `main`; `nix profile upgrade hkl` takes a newer one.
+Flakes have to be enabled in Nix (`experimental-features = nix-command flakes`).
+
 ### By hand
 
 Each [release](https://github.com/Hyper-Kepler-Language/hkl/releases) has an archive for
@@ -136,6 +155,13 @@ $env:HKL_UNINSTALL = '1'; irm https://hyper-kepler-language.github.io/install.ps
 
 Or by hand: remove `%LOCALAPPDATA%\hkl\bin`, and remove it from the `PATH` of your
 user in the settings (search for "Edit environment variables for your account").
+
+</TabItem>
+<TabItem label="Nix">
+
+```sh
+nix profile remove hkl
+```
 
 </TabItem>
 </Tabs>
