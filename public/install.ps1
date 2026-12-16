@@ -1,7 +1,7 @@
 # Installs hkl on Windows: hklc.exe, the compiler, and hkl-lsp.exe, the language
 # server for editors.
 #
-#   powershell -c "irm https://hyper-kepler-language.github.io/install.ps1 | iex"
+#   powershell -c "irm https://hkl.sh/install.ps1 | iex"
 #
 # What it does:
 #
@@ -25,7 +25,7 @@
 #
 # For example, in PowerShell:
 #
-#   $env:HKL_VERSION = '0.4.0'; irm https://hyper-kepler-language.github.io/install.ps1 | iex
+#   $env:HKL_VERSION = '0.4.0'; irm https://hkl.sh/install.ps1 | iex
 #
 # It works in Windows PowerShell 5.1 and in PowerShell 7. Everything is inside one
 # script block, so nothing is left defined in the session that runs it.
@@ -38,7 +38,7 @@
     $ProgressPreference = 'SilentlyContinue'
 
     $Repo = 'https://github.com/Hyper-Kepler-Language/hkl'
-    $Site = 'https://hyper-kepler-language.github.io'
+    $Site = 'https://hkl.sh'
     $Programs = @('hklc.exe', 'hkl-lsp.exe')
 
     function Write-Step([string]$Text) {

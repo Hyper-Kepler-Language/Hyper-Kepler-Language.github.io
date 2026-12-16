@@ -9,8 +9,8 @@ import starlightLinksValidator from 'starlight-links-validator';
 const hkl = JSON.parse(readFileSync(new URL('./src/grammars/hkl.tmLanguage.json', import.meta.url), 'utf8'));
 
 // Where the site is served. GitHub Pages of the organisation serves it at the root;
-// SITE_URL changes that, e.g. for a domain of its own.
-const site = process.env.SITE_URL ?? 'https://hyper-kepler-language.github.io';
+// SITE_URL changes that, e.g. for a preview elsewhere.
+const site = process.env.SITE_URL ?? 'https://hkl.sh';
 // The repository of this site, for "Edit page" on the pages written by hand. Generated
 // pages link to their source in hkl, hkl-stdlib or examples instead.
 const siteRepo = process.env.SITE_REPO ?? 'https://github.com/Hyper-Kepler-Language/Hyper-Kepler-Language.github.io';

@@ -2,7 +2,7 @@
 # Installs hkl on Linux and macOS: hklc, the compiler, and hkl-lsp, the language
 # server for editors.
 #
-#   curl -fsSL https://hyper-kepler-language.github.io/install.sh | sh
+#   curl -fsSL https://hkl.sh/install.sh | sh
 #
 # What it does:
 #
@@ -30,7 +30,7 @@
 set -eu
 
 REPO=https://github.com/Hyper-Kepler-Language/hkl
-SITE=https://hyper-kepler-language.github.io
+SITE=https://hkl.sh
 MARK='# added by the hkl installer'
 
 say() {

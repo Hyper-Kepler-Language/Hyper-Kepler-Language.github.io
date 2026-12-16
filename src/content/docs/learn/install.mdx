@@ -65,13 +65,13 @@ Environment variables change what the script does:
 On Linux and macOS they go after the `|`, for the `sh` that runs the script:
 
 ```sh
-curl -fsSL https://hyper-kepler-language.github.io/install.sh | HKL_VERSION=0.4.0 sh
+curl -fsSL https://hkl.sh/install.sh | HKL_VERSION=0.4.0 sh
 ```
 
 In PowerShell they are set first, and hold until the window is closed:
 
 ```powershell
-$env:HKL_VERSION = '0.4.0'; irm https://hyper-kepler-language.github.io/install.ps1 | iex
+$env:HKL_VERSION = '0.4.0'; irm https://hkl.sh/install.ps1 | iex
 ```
 
 ### clang
@@ -139,7 +139,7 @@ The script removes what it installed:
 <TabItem label="Linux & macOS">
 
 ```sh
-curl -fsSL https://hyper-kepler-language.github.io/install.sh | HKL_UNINSTALL=1 sh
+curl -fsSL https://hkl.sh/install.sh | HKL_UNINSTALL=1 sh
 ```
 
 Or by hand: remove `~/.hkl`, the line that ends in `# added by the hkl installer` from
@@ -150,7 +150,7 @@ Or by hand: remove `~/.hkl`, the line that ends in `# added by the hkl installer
 <TabItem label="Windows">
 
 ```powershell
-$env:HKL_UNINSTALL = '1'; irm https://hyper-kepler-language.github.io/install.ps1 | iex; Remove-Item Env:HKL_UNINSTALL
+$env:HKL_UNINSTALL = '1'; irm https://hkl.sh/install.ps1 | iex; Remove-Item Env:HKL_UNINSTALL
 ```
 
 Or by hand: remove `%LOCALAPPDATA%\hkl\bin`, and remove it from the `PATH` of your

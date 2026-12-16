@@ -3,7 +3,7 @@
 // remember the choice across pages. The home page and Learn > Install show them.
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
 
-const site = Astro.site ?? new URL('https://hyper-kepler-language.github.io/');
+const site = Astro.site ?? new URL('https://hkl.sh/');
 const unix = `curl -fsSL ${new URL('install.sh', site).href} | sh`;
 const windows = `powershell -c "irm ${new URL('install.ps1', site).href} | iex"`;
 const nix = 'nix profile install github:Hyper-Kepler-Language/hkl';
