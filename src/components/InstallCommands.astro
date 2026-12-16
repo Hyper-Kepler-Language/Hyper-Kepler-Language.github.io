@@ -1,0 +1,30 @@
+---
+// The one-line installers (public/install.sh and public/install.ps1), in tabs that
+// remember the choice across pages. The home page and Learn > Install show them.
+import { Code, TabItem, Tabs } from '@astrojs/starlight/components';
+
+const site = Astro.site ?? new URL('https://hyper-kepler-language.github.io/');
+const unix = `curl -fsSL ${new URL('install.sh', site).href} | sh`;
+const windows = `powershell -c "irm ${new URL('install.ps1', site).href} | iex"`;
+---
+
+<div class="install-commands">
+  {/* A first visit from Windows starts on the Windows tab; a tab chosen once stays
+      chosen. Starlight's tabs read the choice from this key as they appear. */}
+  <script is:inline>
+    try {
+      const key = 'starlight-synced-tabs__install';
+      if (localStorage.getItem(key) === null && /^Win/.test(navigator.platform)) {
+        localStorage.setItem(key, 'Windows');
+      }
+    } catch {}
+  </script>
+  <Tabs syncKey="install">
+    <TabItem label="Linux & macOS">
+      <Code code={unix} lang="sh" frame="none" wrap />
+    </TabItem>
+    <TabItem label="Windows">
+      <Code code={windows} lang="powershell" frame="none" wrap />
+    </TabItem>
+  </Tabs>
+</div>

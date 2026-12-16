@@ -53,6 +53,29 @@
   max-width: 36rem;
 }
 
+/* Home: the one-line installers, right under the hero. */
+.home-install {
+  max-width: 46rem;
+  margin-block: 0 3.5rem;
+}
+.home-install h2 {
+  font-size: var(--sl-text-2xl);
+  margin-top: 0;
+}
+.home-install > p {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+
+/* The installers: a command to copy, so its copy button is always there, and the
+   command wraps beside it on a narrow screen instead of running under it. */
+.install-commands .expressive-code .copy button {
+  opacity: 0.75;
+}
+.install-commands .expressive-code .ec-line .code {
+  padding-inline-end: 2.75rem;
+}
+
 /* Home: the code sample beside what it shows. */
 .home-sample {
   display: grid;

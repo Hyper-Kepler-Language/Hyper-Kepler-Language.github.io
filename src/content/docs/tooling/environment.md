@@ -18,3 +18,6 @@ HKL_STD=~/src/hkl-stdlib hklc run program.hkl
 HKL_LEAK_CHECK=1 hklc test
 HKL_CC="zig cc" hklc build --target x86_64-linux-musl program.hkl -o program
 ```
+
+The install scripts read `HKL_VERSION`, `HKL_INSTALL`, `HKL_NO_MODIFY_PATH` and
+`HKL_UNINSTALL`: see [Install](/learn/install/#settings).

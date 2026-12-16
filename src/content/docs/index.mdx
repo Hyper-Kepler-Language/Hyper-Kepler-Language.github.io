@@ -25,6 +25,21 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import InstallCommands from '../../components/InstallCommands.astro';
+
+<section class="home-install" aria-labelledby="install">
+
+## Install
+
+<InstallCommands />
+
+This puts `hklc` and `hkl-lsp` into `~/.hkl/bin` (on Windows `%LOCALAPPDATA%\hkl\bin`)
+and adds it to `PATH`. Building programs takes [clang](/learn/install/#clang) as well.
+[What the script does](/learn/install/#what-the-script-does), the
+[archives](https://github.com/Hyper-Kepler-Language/hkl/releases/latest) to install by
+hand, and the [VS Code extension](/tooling/editor/).
+
+</section>
 
 <div class="home-sample">
 <div class="home-sample-text">
