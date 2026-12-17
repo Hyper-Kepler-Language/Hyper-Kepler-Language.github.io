@@ -184,3 +184,5 @@ plugins written in hkl and in C. See [Examples](/examples/#libraries).
 
 That is the end of the tour. The [Reference](/reference/) has every rule, and the
 [Standard library](/std/) every module.
+
+Next: [Code for several systems](/learn/targets/).

@@ -1,6 +1,158 @@
 {
   "about": "What each release of hkl brought, for the changelog of the site. scripts/gen-changelog.mjs uses an entry here for the release whose tag it names, and the release notes on GitHub for a release that has none. Each section is a title and its points, in Markdown; `summary` comes first.",
   "releases": {
+    "v0.7.0": {
+      "summary": "More work done while compiling, JSON for your own types, and a first project with one command.",
+      "sections": [
+        {
+          "title": "Language",
+          "items": [
+            "`const` in function bodies, worked out while compiling like one at the top of a file.",
+            "`compile` functions run closures and values of interfaces, and the pure functions of the standard library are `compile`: `const int days = days_in_month(2024, 2);`.",
+            "Several annotations on one place are applied nearest first, and each sees what the ones before it changed.",
+            "`auto` methods go through the variants of an enum with `for variant in type`, and make values of them. Annotations can be written on variants.",
+            "Two declarations of one C function or variable with different types are an error that names both places. Until now the first one won without a word."
+          ]
+        },
+        {
+          "title": "Standard library",
+          "items": [
+            "`std::json`: `extend Settings with Json auto;` writes a type or an enum as JSON and reads it back, and `@json` renames or leaves out fields. Errors name the place: \"`upstreams[0].port`: expected a whole number, found a text\".",
+            "Text on a Windows console is shown as it is, whatever its code page. `std::io::set_unicode(false)` writes the bytes unchanged.",
+            "`std::variants`: all variants of an enum, and the one with a name."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "`hklc new app` makes a package that runs.",
+            "`hklc` works in directories with names outside ASCII on Windows.",
+            "The editor completes `import`, strikes through lines that an annotation skips and fades fields that it hides."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "`read` on Linux and macOS and some handles of Windows were declared with the wrong type in the standard library.",
+            "`hklc expand` keeps the rest of a line when an annotation skips one statement of it."
+          ]
+        }
+      ]
+    },
+    "v0.6.0": {
+      "summary": "Annotations that check and change code, functions that run in the compiler, and declarations for one system.",
+      "sections": [
+        {
+          "title": "Language",
+          "items": [
+            "Annotations: `annotation json(str name = \"\") on type, field;` declares one, `@json(name = \"port\")` writes it, and `auto` methods read it. With `annotate`, an annotation checks the place it is on and adds code to it, written as `code { ... }`. `hklc expand` prints the result.",
+            "`compile` functions: the compiler runs them for the value of a `const`.",
+            "`when windows { ... } else { ... }` around declarations, fields and types of one system."
+          ]
+        },
+        {
+          "title": "Changes that can stop a program from compiling",
+          "items": [
+            "A method is in reach of a file only through the file's own imports.",
+            "Arithmetic on literals has to fit its type: `uint8 k = 200 + 100;` is an error.",
+            "A `borrow` parameter takes a variable, a part of one or an element, not a value made right there, whose change nobody would see."
+          ]
+        },
+        {
+          "title": "Standard library",
+          "items": [
+            "On Windows, names, values, arguments and paths are passed as UTF-16, so text outside ASCII arrives as it is. `from_utf16_lossy`."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "`hklc check --all-targets` checks a program for all six targets on one machine.",
+            "`hklc bind` gives a C enum the same type of number on every system, and binds functions that take a pointer to a `va_list`."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "A constant equal to the smallest number of its type no longer stops the program."
+          ]
+        }
+      ]
+    },
+    "v0.5.3": {
+      "summary": "Adding a package with one command.",
+      "sections": [
+        {
+          "title": "Tools",
+          "items": [
+            "`hklc import sqlite3` adds a common package to `hkl.toml` and `hkl.lock`, `hklc import git:<address>` one of any repository."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "`hklc bind` leaves out macros that name the file they are used in, which made its output differ on every run."
+          ]
+        }
+      ]
+    },
+    "v0.5.2": {
+      "summary": "One package for several systems, and hkl through Nix.",
+      "sections": [
+        {
+          "title": "Language",
+          "items": [
+            "A module may have a file for each target, such as `raw.linux-x64.hkl`; `import raw;` takes the one that fits."
+          ]
+        },
+        {
+          "title": "Tools",
+          "items": [
+            "`hklc bind --target` writes the file of that target.",
+            "A Nix flake for Linux: `nix profile install github:Hyper-Kepler-Language/hkl`."
+          ]
+        }
+      ]
+    },
+    "v0.5.1": {
+      "summary": "The editor on files of the standard library.",
+      "sections": [
+        {
+          "title": "Fixes",
+          "items": [
+            "A file of the standard library is checked as part of it, in the editor and by `hklc check`, instead of showing false errors."
+          ]
+        }
+      ]
+    },
+    "v0.5.0": {
+      "summary": "Packages from git, bindings of C libraries, and sanitizers.",
+      "sections": [
+        {
+          "title": "Tools",
+          "items": [
+            "Dependencies from git with versions, kept in `hkl.lock`; `hklc update` takes newer ones.",
+            "`hklc bind` makes the raw layer of a C library from its header, and `--check` compares every struct with C.",
+            "`--sanitize address` and `--sanitize thread`.",
+            "What a check found is kept, so checking an unchanged program again is faster."
+          ]
+        },
+        {
+          "title": "Language",
+          "items": [
+            "`public import` passes a module on, tuples can be taken apart in patterns, and `T!E` takes any type as `E`.",
+            "Structs go to C and come back by value, variables of C can be declared, and types take `pack` and `align`.",
+            "A literal that does not fit its type is an error."
+          ]
+        },
+        {
+          "title": "Fixes",
+          "items": [
+            "Two ways to use memory after it was freed, which the borrow checker let through. A fuzzer now looks for more in every release."
+          ]
+        }
+      ]
+    },
     "v0.4.1": {
       "summary": "A soundness fix for tasks, and a specification that reads as the definition of the language.",
       "sections": [

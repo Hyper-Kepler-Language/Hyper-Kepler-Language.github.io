@@ -119,6 +119,16 @@ best of 2: 40
     Windows, Linux and macOS, each on x64 and arm64. With `zig cc`, `--target` builds
     for any of them from any other. [Install](/learn/install/)
   </Card>
+  <Card title="Work done while compiling" icon="setting">
+    `compile` functions run in the compiler and give constants and tables. Annotations
+    check code and add to it, in hkl itself, and `hklc expand` shows the result.
+    [Annotations](/learn/annotations/)
+  </Card>
+  <Card title="Packages" icon="seti:folder">
+    `hklc new` starts one and `hklc import sqlite3` adds another, from any git
+    repository, with versions and a lock file. Fetching one runs nothing.
+    [Packages](/learn/packages/#packages-from-a-repository)
+  </Card>
   <Card title="Editor support" icon="pencil">
     The VS Code extension runs the compiler's own checks as you type, and builds, runs
     and debugs with a key. [Editor](/tooling/editor/)
@@ -128,7 +138,7 @@ best of 2: 40
 ## Where to go
 
 <CardGrid>
-  <LinkCard title="Learn" description="From a first program to tasks, C and libraries, in nine short pages." href="/learn/install/" />
+  <LinkCard title="Learn" description="From a first program to tasks, C and libraries, in short pages." href="/learn/install/" />
   <LinkCard title="Reference" description="The specification, one page per section." href="/reference/" />
   <LinkCard title="Standard library" description="Every module, from the comments in its source." href="/std/" />
   <LinkCard title="GitHub" description="The compiler, the standard library, the language server and the examples." href="https://github.com/Hyper-Kepler-Language" />

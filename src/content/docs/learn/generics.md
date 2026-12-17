@@ -225,4 +225,35 @@ A closure that captures something cannot leave the function that made it, unless
 is made with `heap`, which owns what it captures. See
 [Function values](/reference/function-values/).
 
-Next: [Tasks](/learn/tasks/).
+## The variants of an enum
+
+An `auto` method can also go through the variants of an enum, with `for variant in type`.
+`std::variants` is written that way. It gives every variant, and the one with a name:
+
+```hkl title="variants.hkl" run
+import std::io;
+import std::list;
+import std::string;
+import std::variants;
+
+enum Level { Quiet, Errors, Everything }
+
+extend Level with Variants auto;
+
+int main() {
+    for (Level level in ref Level::variants()) {
+        println((ref level).variant_name());
+    }
+    println(ref format "{(ref Level::variant_named("Loud")).is_some()}");
+    return 0;
+}
+```
+
+```text output title="output"
+Quiet
+Errors
+Everything
+false
+```
+
+Next: [Work done while compiling](/learn/compile-time/).

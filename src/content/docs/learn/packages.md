@@ -81,7 +81,8 @@ here".
 
 A package is a directory with a file `hkl.toml`. The package of a file is the nearest
 directory above it that has one; without any, the directory of the main file is the
-package. `hkl.toml` names the package and the packages it may import from, by path:
+package. `hklc new app` makes one. `hkl.toml` names the package and the packages it may
+import from, here by path:
 
 ```toml title="app/hkl.toml" project="app"
 name = "app"
@@ -111,7 +112,34 @@ public int largest(ref int[] values) {
 
 - A path is relative to the package, unless it is absolute.
 - A package sees its own dependencies, not those of the packages it depends on.
-- A dependency is a directory. Packages have no versions, and nothing is downloaded.
+
+### Packages from a repository
+
+A dependency can also be taken with git, with the versions that fit:
+
+```toml
+[dependencies]
+sqlite3 = { git = "https://github.com/Hyper-Kepler-Language/common-sqlite3", version = "0.1" }
+```
+
+`hklc import` writes that line, with the newest version:
+
+```sh
+hklc import sqlite3                                   # a common package
+hklc import sqlite3@0.1                               # a version of it
+hklc import git:https://github.com/someone/package    # any repository
+```
+
+- A version is a tag `v0.1.2` of the repository. `"0.1"` takes 0.1.0 and everything
+  after it before 0.2.0.
+- The exact commits are kept in `hkl.lock`. Put it under version control, and everyone
+  builds the same. Once a package is fetched, a build needs neither git nor a network.
+- `hklc update` moves the lock to the newest versions that fit, `hklc update sqlite3`
+  for one package.
+- Fetching a package runs nothing of it: there are no build scripts.
+
+The common packages, among them SQLite, zlib, SDL 3 and raylib, are listed in
+[packages](https://github.com/Hyper-Kepler-Language/packages).
 
 `hkl.toml` also says which C code belongs to the package (`[link]`), gives a program an
 icon, and makes a package a library. All of it is in [hkl.toml](/tooling/hkl-toml/).

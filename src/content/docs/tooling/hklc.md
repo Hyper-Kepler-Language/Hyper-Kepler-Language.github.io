@@ -9,14 +9,21 @@ LLVM IR and has clang build it; clang is the only other tool it needs.
 Run without arguments, it prints what it takes:
 
 ```text
-usage: hklc check <file.hkl>
+usage: hklc new <name>   (a package in a new directory <name>, with a program that runs)
+       hklc check <file.hkl>
+       hklc check --all-targets <file.hkl>   (once for each of windows, linux and macos on x64 and arm64)
+       hklc expand <file.hkl>   (the program as it is built once its annotations have changed it)
        hklc emit-llvm <file.hkl>
        hklc build <file.hkl> [-o <exe>]   (also --release, --debug, --shared-libc, --keep-llvm, --no-cache, --verbose)
        hklc build <file.hkl> [-o <library>] [--header]   (a package with library = "static" or "dynamic" in hkl.toml)
        hklc run <file.hkl>
        hklc test [<file.hkl> or <directory>]   (the files whose names end in _test.hkl)
        hklc doc <std, file.hkl or directory> [-o <directory>]   (the reference, from the comments)
+       hklc bind <header.h> [--link <library>] [--name <package>] [-o <directory>] [-I <dir>] [-D <macro>] [--include-all] [--check]
        hklc cache [clear]
+       hklc import <name>[@<version>]   (a common package of Hyper-Kepler-Language, into hkl.toml and hkl.lock)
+       hklc import git:<address>[@<version>]   (the package of a repository, into hkl.toml and hkl.lock)
+       hklc update [<name>]   (the newest versions of the packages taken with git, into hkl.lock)
        hklc tokens <file.hkl>
        hklc tree <file.hkl>
        hklc linked <file.hkl>
@@ -27,6 +34,7 @@ usage: hklc check <file.hkl>
        hklc ir <file.hkl>
        hklc ir --units <dir> <file.hkl>
        --target <system> builds for another system, as in --target x86_64-linux-gnu
+       --sanitize address (or thread) builds, runs or tests the program with a sanitizer of clang (build, run, test)
        --no-info leaves out the infos: what the compiler did where the program left it open
 ```
 
@@ -34,11 +42,16 @@ usage: hklc check <file.hkl>
 
 | Command | What it does |
 |---|---|
-| `hklc check file.hkl` | Every check (names, types, the borrow checker), and asks the code generator about every function of the package of the main file. Makes nothing. |
+| `hklc new name` | Makes a package in a new directory: `hkl.toml`, a `main.hkl` that runs, and a `.gitignore`. |
+| `hklc check file.hkl` | Every check (names, types, the borrow checker), and asks the code generator about every function of the package of the main file. Makes nothing. `--all-targets` checks it once for each of the six systems. |
 | `hklc run file.hkl` | Builds and runs the program, and ends with its exit code. Takes no `--target`. |
 | `hklc build file.hkl [-o program]` | Builds a program. For a package that `hkl.toml` makes a library, builds the library (see [Libraries](/learn/libraries/)). |
 | `hklc test [file or directory]` | Builds every file of tests (`*_test.hkl`) and runs every test as a program of its own. See [Tests](/reference/tests/). |
 | `hklc doc std -o dir` | Writes the reference of the standard library as Markdown, one page per module and an `index.md`. `hklc doc file.hkl` or `hklc doc directory` does the same for your own code. Without `-o` the pages go to `doc`. |
+| `hklc import name` | Adds a package to `hkl.toml` and `hkl.lock`: a common one by its name, any other as `git:<address>`, with `@version` if you want. See [Packages](/learn/packages/#packages-from-a-repository). |
+| `hklc update [name]` | Takes the newest versions that fit for the packages taken with git, into `hkl.lock`. |
+| `hklc bind header.h` | Makes a package from the header of a C library. See [Binding a C library](/learn/bindings/). |
+| `hklc expand file.hkl` | Prints the program as it is built once its [annotations](/learn/annotations/) have changed it. |
 | `hklc cache` | Says where the cache is, how many compiled units it holds and how big they are. `hklc cache clear` empties it. |
 | `hklc emit-llvm file.hkl` | Prints the LLVM IR of the whole program. |
 | `hklc ir file.hkl` | Prints the whole program as one text that clang can compile by itself. `hklc ir --units dir file.hkl` writes one `.ll` file per unit into `dir`. |
@@ -58,6 +71,8 @@ The pages of the [standard library](/std/) on this site are written by `hklc doc
 | `--no-cache` | `build`, `run` | Compiles every unit and leaves the cache alone. |
 | `--verbose` | `build`, `run` | Says of every unit whether it was compiled or came from the cache, and how long the steps took. |
 | `--header` | `build` of a library | Writes the C header of the library beside it. |
+| `--sanitize address` | `build`, `run`, `test` | Builds the program with AddressSanitizer of clang, which finds wrong uses of memory in `unsafe` code and in C while it runs. `--sanitize thread` finds data races (Linux and macOS). |
+| `--all-targets` | `check` | Checks for Windows, Linux and macOS, each on x64 and arm64. |
 | `--target <system>` | `build`, `check`, `ir`, `emit-llvm` | Builds for another system: `--target x86_64-linux-musl`. |
 | `--no-info` | all | Leaves the infos out. |
 

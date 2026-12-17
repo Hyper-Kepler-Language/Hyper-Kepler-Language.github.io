@@ -10,11 +10,13 @@ package, with no dependencies.
 ```toml
 [package]
 name = "app"
+version = "0.1.0"
 icon = "art/app.ico"
 
 [dependencies]
 mathlib = "../mathlib"
 tools = { path = "../tools" }
+sqlite3 = { git = "https://github.com/Hyper-Kepler-Language/common-sqlite3", version = "0.1" }
 
 [link]
 sources = ["native/glue.c"]     # C files compiled together with the program
@@ -32,14 +34,22 @@ The name of the package. It may also stand at the top of the file, before any se
 `name = "app"`. It names the package's units in the compiler, and a library is named
 after it. Without one, the package is named after its directory.
 
+## `version` (under `[package]`)
+
+The version of the package, `MAJOR.MINOR.PATCH`. A package that others take with git
+has one, and a tag of the repository for each: `version = "0.1.0"` is the tag `v0.1.0`.
+
 ## `[dependencies]`
 
-The packages that this one may import from, each by its path: `mathlib = "../mathlib"`
+The packages that this one may import from. One on the same machine is given by its path: `mathlib = "../mathlib"`
 or `mathlib = { path = "../mathlib" }`. `import mathlib::stats;` then reads
 `stats.hkl` in that package, and `import mathlib;` its `lib.hkl`.
 
 - A package sees only its own dependencies, not those of the packages it depends on.
-- A dependency is a directory. Packages have no versions, and nothing is downloaded.
+- `{ git = "https://...", version = "0.1" }` takes a package from a repository: the
+  newest version that fits, and from then on the one in `hkl.lock`. `"0.1"` fits 0.1.0
+  up to 0.2.0, `"1"` fits 1.0.0 up to 2.0.0. `hklc import` writes such a line. See
+  [Packages](/learn/packages/#packages-from-a-repository).
 
 ## `[link]`
 

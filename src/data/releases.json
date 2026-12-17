@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-15T19:57:58.306Z",
+  "fetched": "2026-12-17T20:01:57.818Z",
   "repo": "Hyper-Kepler-Language/hkl",
   "releases": [
     {
@@ -232,7 +232,7 @@
       "name": "hkl 0.4.1",
       "date": "2026-12-15T19:54:31Z",
       "prerelease": false,
-      "latest": true,
+      "latest": false,
       "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.4.1",
       "body": "## What's Changed\n* Build the compiler with v0.4.0 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/5\n* 0.4.1: tasks cannot race on module-level variables, and the spec reads as the definition of the language by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/6\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.4.0...v0.4.1",
       "assets": [
@@ -265,6 +265,315 @@
         {
           "sha": "ea2e0b8209a24fa6d7fb5aae16f4427fd91cc26c",
           "subject": "A task cannot get to a module-level variable that cannot be shared through function values, interfaces or drop"
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.0",
+      "name": "hkl 0.5.0",
+      "date": "2026-12-16T15:16:54Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.5.0",
+      "body": "## What's Changed\n* Build the compiler with v0.4.1 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/7\n* 0.5.0: safety hunting, closed gaps, git packages, hklc bind, C structs by value, a cache of checked results by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/8\n* bind's test: signed char for values, so Linux arm64 passes by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/9\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.4.1...v0.5.0",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.5.0.vsix",
+        "hkl-alpine-x64-0.5.0.vsix",
+        "hkl-darwin-arm64-0.5.0.vsix",
+        "hkl-darwin-x64-0.5.0.vsix",
+        "hkl-linux-arm64-0.5.0.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.5.0.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.5.0.vsix",
+        "hkl-win32-x64-0.5.0.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "5691b979b6f43a6cfe463a34bd814c462e9b39c8",
+          "subject": "Build the compiler with v0.4.1"
+        },
+        {
+          "sha": "bb101b3e99a0670282eff01d57660d7a1b88f6a9",
+          "subject": "0.5.0: safety hunting, closed gaps, git packages, hklc bind, C structs by value, a cache of checked results"
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.1",
+      "name": "hkl 0.5.1",
+      "date": "2026-12-16T15:55:08Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.5.1",
+      "body": "## What's Changed\n* Build the compiler with v0.5.0 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/10\n* std files are checked as part of std; a release tells the repositories that follow it by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/11\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.5.0...v0.5.1",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.5.1.vsix",
+        "hkl-alpine-x64-0.5.1.vsix",
+        "hkl-darwin-arm64-0.5.1.vsix",
+        "hkl-darwin-x64-0.5.1.vsix",
+        "hkl-linux-arm64-0.5.1.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.5.1.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.5.1.vsix",
+        "hkl-win32-x64-0.5.1.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "7ee48663c8113a41caf2f5506943c421ec6a1eb7",
+          "subject": "bind's test uses signed char for its values: a plain char is unsigned on Linux for arm64"
+        },
+        {
+          "sha": "72f2a4ce99b2362e52db11b0e47e841f5defbb83",
+          "subject": "Build the compiler with v0.5.0"
+        },
+        {
+          "sha": "e6002924cb646e8527b543952f1acb56820173c2",
+          "subject": "A std file is checked as part of std; a release tells hkl-lsp, the bootstrap IR and the website at once"
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.2",
+      "name": "hkl 0.5.2",
+      "date": "2026-12-16T17:43:09Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.5.2",
+      "body": "## What's Changed\n* Build the compiler with v0.5.1 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/12\n* A Nix flake: build and install hkl from source on Linux by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/13\n* A module may have a file for each target by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/14\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.5.1...v0.5.2",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.5.2.vsix",
+        "hkl-alpine-x64-0.5.2.vsix",
+        "hkl-darwin-arm64-0.5.2.vsix",
+        "hkl-darwin-x64-0.5.2.vsix",
+        "hkl-linux-arm64-0.5.2.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.5.2.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.5.2.vsix",
+        "hkl-win32-x64-0.5.2.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "e42d19db97e3c9a6c2e5b27adec3a46542abd027",
+          "subject": "Build the compiler with v0.5.1"
+        },
+        {
+          "sha": "84e1a92647bf1c1f0c4dcd9668900d5564893a8b",
+          "subject": "A Nix flake that builds hkl from source, and a workflow that tests it"
+        },
+        {
+          "sha": "f573d43ce1b32594395c9849ae85ea9c887bd3b5",
+          "subject": "The source of the flake does without flake.lock"
+        },
+        {
+          "sha": "6dfb75a36bda0772b406eeb17adc6e0a1bc186e9",
+          "subject": "The checks of the flake are derivations only"
+        },
+        {
+          "sha": "2b4aa2f8b7439f08b5d201fd66e368e66ee2ce40",
+          "subject": "The flake is for Linux only: x86_64 and aarch64; macOS and its second nixpkgs input are gone"
+        },
+        {
+          "sha": "7210bfa7a418a3bb6b00ffdd241e018aa7cd3c2f",
+          "subject": "The flake takes std, lsp and examples as inputs pinned to the submodules' commits"
+        },
+        {
+          "sha": "089e2b9721ec2aa46b42161d780515062ebf9920",
+          "subject": "flake.lock: nixpkgs 26.11 and the three submodule inputs, as nix flake lock writes them"
+        },
+        {
+          "sha": "2804015c9375c8d5ac68810a7c590a7486d114a8",
+          "subject": "A module may have a file for each target, and bind --target writes raw for it"
+        },
+        {
+          "sha": "fa25c75e869d82f9e6991a320fcd94e8a0363b52",
+          "subject": "The language server takes the file of a module for its machine"
+        },
+        {
+          "sha": "0f29ccf7bbc738bb625128ffdcca6151e6d2936e",
+          "subject": "The language server at its merged commit, and releases tell the package repositories"
+        },
+        {
+          "sha": "72beeea08f95743c20fafef73f1f48309bb3f24b",
+          "subject": "bind --check works with a --target that names this machine, and the tests under Nix run clang without its hardening flags"
+        },
+        {
+          "sha": "690fbd12597c4c5cd047fe45273974ec17c3c2a3",
+          "subject": "Under the clang of Nix, bind's test for another system does not compare with that system's raw layer"
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.3",
+      "name": "hkl 0.5.3",
+      "date": "2026-12-16T18:17:26Z",
+      "prerelease": false,
+      "latest": false,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.5.3",
+      "body": "## What's Changed\n* Build the compiler with v0.5.2 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/15\n* bind leaves out a macro that names the file it is used in by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/16\n* hklc import adds a package to hkl.toml and hkl.lock by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/17\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.5.2...v0.5.3",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.5.3.vsix",
+        "hkl-alpine-x64-0.5.3.vsix",
+        "hkl-darwin-arm64-0.5.3.vsix",
+        "hkl-darwin-x64-0.5.3.vsix",
+        "hkl-linux-arm64-0.5.3.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.5.3.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.5.3.vsix",
+        "hkl-win32-x64-0.5.3.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "1e0906cbead6d1556494816906c021ff076ab783",
+          "subject": "Build the compiler with v0.5.2"
+        },
+        {
+          "sha": "dba61c6302c1d662e2faecb84ae3a3c5c8c9e642",
+          "subject": "bind leaves out a macro that names the file it is used in (__FILE__), which is no constant"
+        },
+        {
+          "sha": "8929ab506612eacd357fa1ce572b36e8d0ed1d57",
+          "subject": "hklc import adds a package taken with git to hkl.toml and hkl.lock"
+        }
+      ]
+    },
+    {
+      "tag": "v0.6.0",
+      "name": "hkl 0.6.0",
+      "date": "2026-12-17T02:15:46Z",
+      "prerelease": false,
+      "latest": true,
+      "url": "https://github.com/Hyper-Kepler-Language/hkl/releases/tag/v0.6.0",
+      "body": "## What's Changed\n* The website is at hkl.sh by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/18\n* Build the compiler with v0.5.3 by @github-actions[bot] in https://github.com/Hyper-Kepler-Language/hkl/pull/19\n* Methods in reach only through a file's imports, literal arithmetic checked, smallest constants, unsettled numbers checked by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/20\n* Windows arm64 and macOS tested in a workflow of their own; the stage0 pull request gets its checks by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/21\n* v0.6: when, compile-time functions, annotations, compiler fixes by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/22\n* A program built with --debug for Linux links: std asks for the command line of Windows only on Windows by @leyna64 in https://github.com/Hyper-Kepler-Language/hkl/pull/23\n\n\n**Full Changelog**: https://github.com/Hyper-Kepler-Language/hkl/compare/v0.5.3...v0.6.0",
+      "assets": [
+        "SHA256SUMS",
+        "hkl-alpine-arm64-0.6.0.vsix",
+        "hkl-alpine-x64-0.6.0.vsix",
+        "hkl-darwin-arm64-0.6.0.vsix",
+        "hkl-darwin-x64-0.6.0.vsix",
+        "hkl-linux-arm64-0.6.0.vsix",
+        "hkl-linux-arm64.tar.gz",
+        "hkl-linux-x64-0.6.0.vsix",
+        "hkl-linux-x64.tar.gz",
+        "hkl-llvm-ir.tar.gz",
+        "hkl-macos-arm64.tar.gz",
+        "hkl-macos-x64.tar.gz",
+        "hkl-win32-arm64-0.6.0.vsix",
+        "hkl-win32-x64-0.6.0.vsix",
+        "hkl-windows-arm64.zip",
+        "hkl-windows-x64.zip"
+      ],
+      "commits": [
+        {
+          "sha": "662a51a7122513a2d6fd324bdfd2780f6ca37fcd",
+          "subject": "The website is at hkl.sh"
+        },
+        {
+          "sha": "20e1063640c982345737cf29cbfac49960228928",
+          "subject": "Build the compiler with v0.5.3"
+        },
+        {
+          "sha": "26151c13000066128277a02c250a6582489d3e6a",
+          "subject": "The smallest number of a type works as a constant: a negative constant is written as the number above it, less one"
+        },
+        {
+          "sha": "7cdb9783072f514ae2fab64dd0d139575c61e838",
+          "subject": "A whole number written out that no type settles is an int, and must fit one: List::of, generic arguments and format values"
+        },
+        {
+          "sha": "44383d61018554d5ed8245d4e21287991e648a9f",
+          "subject": "Arithmetic of numbers written out and constants is worked out when the program is compiled, and what it comes to must fit its type"
+        },
+        {
+          "sha": "2171d55dd25dfd7267f0d80253839e0512a8f390",
+          "subject": "A file reaches the methods of the modules it imports itself, not those another file or the program that uses its package imports"
+        },
+        {
+          "sha": "0b46c2bc301fd2fa8f997cef5eab48801b5b5667",
+          "subject": "A method that implements an interface is reachable only where the module of the interface is imported"
+        },
+        {
+          "sha": "ddf8fb62c7e76ba8c008c7022f1e0e0e7d1dfb29",
+          "subject": "The language server's tests follow the order std is read in"
+        },
+        {
+          "sha": "5cc2f7948de84491643a1eb70604e33d10c99137",
+          "subject": "std, the language server and the examples at their merged commits, which the flake pins"
+        },
+        {
+          "sha": "0d8de59011c8b42a2eb61169e08ce7ca00d4d1ea",
+          "subject": "Windows arm64 and macOS are tested after the release in a workflow of their own, and the pull request that moves stage0 on gets its checks"
+        },
+        {
+          "sha": "62d7ff452df61cf0a713245dee0991850c6fb980",
+          "subject": "Bind takes a pointer to a va_list as a ptr<uint8>"
+        },
+        {
+          "sha": "f4450b131914ab4727d3f73c513edc4ae6a48dba",
+          "subject": "std with UTF-16 on Windows for names, values, arguments and paths, and from_utf16_lossy"
+        },
+        {
+          "sha": "319b35f22f963fd8904bb15af030a0fe2f40596e",
+          "subject": "Bind gives a C enum one number type on every system"
+        },
+        {
+          "sha": "8bb0cddb9fdd5bb6d95d074286721ebe2350f0e7",
+          "subject": "Declarations, fields, functions of C and types for some targets with `when`, and `hklc check --all-targets`"
+        },
+        {
+          "sha": "b4be8c432a622bdbd75ecfc0bf004c66ed814fe2",
+          "subject": "A borrow parameter takes a place that is kept, not a value made right there"
+        },
+        {
+          "sha": "e41044b6835c6034cc331ddb309c5eba8e193267",
+          "subject": "Annotations as data: `annotation json(str name = \"\") on type, field;`, `@json(name = \"port\")`, read by `auto` with `field has json` and `field.json.name`"
+        },
+        {
+          "sha": "d364745768deb34e6257dace58d4c7aa6fb999ce",
+          "subject": "Compile-time functions: `compile` functions that the compiler runs for the values of constants"
+        },
+        {
+          "sha": "fb7c41d1309a807ab0aa722f7822df90e3403b75",
+          "subject": "Annotations that check: `compile void annotate(ref Meta m)` in the body of an annotation, run where it is used"
+        },
+        {
+          "sha": "09dce1eedfb7d6cc1d17be49822bd144af1c919f",
+          "subject": "Annotations that change code: `code { ... }` with `$(value)`, put in by `after`, `before`, `skip`, `on_entry`, `on_exit`, `wrap`, `add_declaration`, `add_method` and `hide`; `hklc expand`"
+        },
+        {
+          "sha": "661d987e43b67d91d863481e22977d9d1e46c8d9",
+          "subject": "std and the language server at their merged commits, which the flake pins"
+        },
+        {
+          "sha": "4b0634be715ffa4c1b14ff49253023532754887e",
+          "subject": "std at the commit that asks for the command line of Windows only on Windows, and the tests build a program that uses the system with --debug"
         }
       ]
     }

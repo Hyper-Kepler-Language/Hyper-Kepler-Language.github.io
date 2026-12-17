@@ -29,7 +29,8 @@ with the hkl release of the same version. The `.vsix` files are also attached to
 | Highlighting | A TextMate grammar colours the file at once (the same grammar colours the code on this site); the server then refines it with semantic tokens. |
 | Hover | The type of the expression under the cursor, the declaration of the name, also for the standard library, and a line about a keyword such as `borrow`. |
 | Go to definition | Types, variants, functions, methods, fields, parameters and generic parameters of the file and the modules it imports; on an `import`, the file it names. |
-| Outline and completion | Types with fields, enums with variants, interfaces, `extend` blocks, functions; completion after `Type::` and `.`. |
+| Outline and completion | Types with fields, enums with variants, interfaces, `extend` blocks, functions; completion after `Type::` and `.`. In an `import`: the modules of the standard library, of the package and of its dependencies, and the names of a module between `{` and `}`. |
+| Annotations | Code that an [annotation](/learn/annotations/) adds is shown as notes in the text, a line it skips is struck through, a field it hides is faded. Hovering the annotation lists what it did. |
 
 ### Build, run and debug
 
